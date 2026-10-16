@@ -14,7 +14,6 @@ import org.xmlpull.v1.XmlPullParser;
 
 import java.io.StringReader;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -181,15 +180,15 @@ public final class KeyProviderManager {
         }
 
         private String[] getCertificateChain(String prefix) {
-            List<String> dataList = new ArrayList<>();
-            for (String key : keyboxData.keySet()) {
-                if (key.startsWith(prefix + ".CERT_")) {
-                    dataList.add(keyboxData.get(key));
+            List<String> certificates = new ArrayList<>();
+            for (int index = 1; ; index++) {
+                String certificate = keyboxData.get(prefix + ".CERT_" + index);
+                if (certificate == null) {
+                    break;
                 }
+                certificates.add(certificate);
             }
-            String[] chain = dataList.toArray(String[]::new);
-            Arrays.sort(chain);
-            return chain;
+            return certificates.toArray(String[]::new);
         }
     }
 }
